@@ -1,0 +1,671 @@
+/* ===============================
+   RESET & BASE
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background-color: #f5f7fa;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.header {
+    background: #d1dae9;
+    display: flex;
+    align-items: center;       /* centre verticalement logo + menu */
+    justify-content: space-between;
+    padding: 5px 0;
+    height: 80px; 
+}
+
+.logo-container img.logo {
+    width: 160px;      /* taille fixe */
+    height: auto;     /* conserve les proportions */
+    max-height: 100px; /* limite la hauteur même si le logo est plus grand */
+}
+
+
+.logo h1 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*.nav ul {
+    list-style: none;
+    display: none;
+    gap: 25px;
+    margin: 0;
+    align-items: center;
+}*/ 
+
+@media (min-width: 769px) {
+    .nav ul {
+        display: flex;
+        gap: 25px;
+    }
+}
+
+
+.nav a {
+    color: #040404;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #f9b233;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+.hero {
+    position: relative;
+    height: 90vh;
+    background: url('../image/hero.jpeg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 37, 64, 0.75);
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    max-width: 700px;
+    padding: 20px;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+
+
+
+/* ===============================
+   BUTTONS
+================================ */
+.btn {
+    background: #f9b233;
+    color: #0a2540;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #e0a020;
+}
+
+.btn-outline {
+    border: 2px solid #f9b233;
+    padding: 12px 28px;
+    border-radius: 30px;
+    color: #f9b233;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: #f9b233;
+    color: #0a2540;
+}
+
+/* ===============================
+   ABOUT HOME
+================================ */
+.about-home {
+    background: #fff;
+    padding: 80px 0;
+}
+
+.about-text {
+    max-width: 700px;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #0a2540;
+}
+
+/* ===============================
+   SERVICES
+================================ */
+.services-home {
+    padding: 80px 0;
+}
+
+.services-home h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 32px;
+    color: #0a2540;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    color: #0a2540;
+}
+
+/* ===============================
+   STATS
+================================ */
+.stats {
+    background: #0a2540;
+    color: #fff;
+    padding: 70px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    text-align: center;
+    gap: 30px;
+}
+
+.stat h3 {
+    font-size: 40px;
+    color: #f9b233;
+}
+
+.stat p {
+    margin-top: 10px;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.footer {
+    background: #081d33;
+    color: #fff;
+    padding-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+    color: #f9b233;
+}
+
+.footer ul li {
+    margin-bottom: 10px;
+}
+
+.footer ul li a:hover {
+    color: #f9b233;
+}
+
+.footer-bottom {
+    background: #061425;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    /* ===============================
+   FORMULAIRE DE CONTACT
+================================ */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #0a2540;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #f9b233;
+    box-shadow: 0 0 5px rgba(249, 178, 51, 0.5);
+}
+
+.contact-form button {
+    width: 150px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #f9b233;
+    color: #0a2540;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: #e0a020;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+    }
+}
+
+/* ===============================
+   FORMULAIRE DE CONTACT
+================================ */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.contact-form div {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #0a2540;
+    font-size: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #f9b233;
+    box-shadow: 0 0 8px rgba(249, 178, 51, 0.5);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 160px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #f9b233;
+    color: #0a2540;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.contact-form button:hover {
+    background: #e0a020;
+}
+/*
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .hamburger {
+        display: block; /* visible sur mobile 
+        z-index: 1100;
+    }
+
+    /* Menu mobile: slide-in panel 
+    .nav {
+        position: relative;
+    }
+
+    .nav .menu,
+    .nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+        margin: 0;
+        list-style: none;
+        position: fixed;
+        top: 0;
+        right: -280px; /* caché à droite 
+        width: 260px;
+        height: 100vh;
+        background: #0a2540;
+        color: #fff;
+        transition: right 0.28s ease-in-out;
+        box-shadow: -6px 0 20px rgba(0,0,0,0.2);
+        z-index: 1050;
+        padding-    top: 80px; /* espace pour header 
+    }
+
+    .nav.active .menu,
+    .nav.active ul {
+        right: 0; /* visible 
+    }
+
+    /* Overlay pour fermer le menu en touch 
+    .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        z-index: 1040;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .overlay.active {
+        display: block;
+        opacity: 1;
+    }
+    /* Liens du menu mobil
+    .nav .menu a,
+    .nav ul a {
+        color: #fff;
+        padding: 8px 12px;
+        display: block;
+        font-size: 18px;
+    }
+
+    .nav .menu a.active,
+    .nav ul a.active {
+        color: #f9b233;
+    }
+
+    /* Assure que le contenu principal ne soit pas caché par le menu 
+    body.menu-open {
+        overflow: hidden;
+    }
+}
+*/
+/* Overrides spécifiques pour Android : largeur + animation plus rapides
+   (activées via la classe `android` ajoutée par le JS) 
+@media (max-width: 768px) {
+    body.android .nav .menu,
+    body.android .nav ul {
+        width: 320px;
+        right: -320px;
+        padding-top: 84px;
+    }
+
+    body.android .nav.active .menu,
+    body.android .nav.active ul {
+        right: 0;
+        transition: right 0.2s cubic-bezier(.22,.9,.36,1);
+    }
+
+    /* Liens légèrement plus grands pour le tactile Android *
+    body.android .nav .menu a,
+    body.android .nav ul a {
+        font-size: 20px;
+        padding: 12px 16px;
+    }
+}*/
+
+/* Responsive 
+@media (max-width: 768px) {
+    .contact-form {
+        max-width: 100%;
+    }
+
+    .contact-container {
+        flex-direction: column;
+    }
+}*/
+
+/* ===== Présentation / About ===== */
+.about-home {
+    padding: 60px 20px;
+    background-color: #f8f8f8;
+}
+
+.about-container {
+    display: flex;
+    flex-wrap: wrap; /* Pour le responsive */
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-image,
+.about-text {
+    flex: 1 1 45%; /* Deux colonnes presque égales */
+    margin: 10px;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.about-text h2 {
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid #ff6600;
+    color: #ff6600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #ff6600;
+    color: #fff;
+}
+
+/* Responsive pour mobiles */
+@media (max-width: 768px) {
+    .about-container {
+        flex-direction: column; /* Colonne unique */
+    }
+
+    .about-image,
+    .about-text {
+        flex: 1 1 100%;
+        margin: 10px 0;
+    }
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .about-home h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-home p {
+        font-size: 1rem;
+    }
+}
+
+.logo {
+    max-width: 140px; /* ajuste : 100px / 120px / 140px */
+    height: auto;
+}
+
+/* Petite amélioration : variables de thème */
+:root {
+        --primary: #0a2540;
+        --accent: #f9b233;
+}
+
+
+
+/* --- 1. Style de base du bouton Hamburger --- */
+.hamburger {
+    display: none; /* Caché sur ordinateur */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background-color: var(--primary-color, #003366); /* Utilise votre couleur bleu */
+    border-radius: 10px;
+    transition: all 0.3s linear;
+}
+
+/* --- 2. Adaptation Mobile (Media Query) --- */
+@media (max-width: 768px) {
+    .hamburger {
+        display:flex; /* On l'affiche sur mobile */
+    }
+
+    .menu {
+       /* display: none;  On cache la liste de liens par défaut */
+        display: none;  /*On cache la liste de liens par défaut */
+        flex-direction: column;
+        position: absolute;
+        top: 70px; /* Ajustez selon la hauteur de votre header */
+        left: 0;
+        width: 100%;
+        background-color: #d1dae9;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        padding: 20px 0;
+        z-index: 1000;
+    }
+
+    /* Cette classe sera ajoutée par le JavaScript au clic*/
+    .menu.active {
+        display: flex; 
+    }
+
+    .menu li {
+        margin: 4px 2px;
+        text-align:right;
+    }
+
+    /* Animation du hamburger quand il est ouvert (optionnel) */
+    .hamburger.open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.open span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+}
+
+
+}
