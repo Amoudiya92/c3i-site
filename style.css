@@ -176,64 +176,8 @@ img  { max-width: 100%; display: block; }
 }
 
 /* ===============================
-   PRÉSENTATION / ABOUT
-================================ 
-.about-home {
-    padding: 80px 0;
-    background-color: #fff;
-}
-
-.about-container {
-    display: flex;
-    align-items: center;
-    gap: 50px;
-}
-
-/* Texte à gauche 
-.about-text {
-    flex: 1;
-    min-width: 0;
-}
-
-
-
-.about-text h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-    color: var(--primary);
-}
-.about-text strong{
-    font-weight:bold;
-    color:#0056b3;
-}
-
-
-.about-text p {
-    margin-bottom: 20px;
-    color: #555;
-}
-
-/* Image à droite 
-.about-image {
-    flex: 1;
-    min-width: 0;
-}
-
-.about-image img {
-    width: 100%;
-    height: 380px;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-}
-*/
-
-
-
-
-
-/* ===== Section Présentation ===== */
-
+   SECTION PRÉSENTATION / ABOUT
+================================ */
 .about-home {
     padding: 80px 20px;
     background-color: #fff;
@@ -248,9 +192,9 @@ img  { max-width: 100%; display: block; }
     margin: auto;
 }
 
-/* Texte à gauche */
 .about-text {
     flex: 1;
+    min-width: 0;
 }
 
 .about-text h2 {
@@ -259,7 +203,6 @@ img  { max-width: 100%; display: block; }
     color: var(--primary);
 }
 
-/* texte */
 .about-text p {
     margin-bottom: 18px;
     color: #555;
@@ -268,13 +211,11 @@ img  { max-width: 100%; display: block; }
     font-size: 17px;
 }
 
-/* texte important */
-.about-text strong{
+.about-text strong {
     font-weight: bold;
     color: #0056b3;
 }
 
-/* Image à droite */
 .about-image {
     flex: 1;
 }
@@ -289,32 +230,55 @@ img  { max-width: 100%; display: block; }
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
 }
 
-/* Responsive (mobile) */
+/* ===============================
+   GRILLE 2x2 IMAGES ABOUT
+================================ */
+.about-image-grid {
+    flex: 0 0 45%;
+    max-width: 45%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-self: flex-start;
+}
+
+.about-grid-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #e4e8ef;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+}
+
+.about-grid-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.about-grid-wrap:hover img {
+    transform: scale(1.06);
+}
 
 @media (max-width: 768px) {
-
     .about-container {
         flex-direction: column;
         text-align: center;
     }
-
     .about-text p {
         text-align: justify;
     }
-
     .about-image img {
         height: 300px;
         max-width: 100%;
     }
-
 }
 
-
-
-
-
 /* ===============================
-   SERVICES
+   SERVICES & PROJETS
 ================================ */
 .services-home { padding: 80px 0; }
 
@@ -327,23 +291,99 @@ img  { max-width: 100%; display: block; }
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
 }
 
+/* ===============================
+   CARTE (service & projet)
+================================ */
 .service-card {
     background: #fff;
-    padding: 35px;
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-    transition: transform 0.3s;
+    border: 1px solid #e4e8ef;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.service-card:hover { transform: translateY(-8px); }
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
 
-.service-card h3 {
-    margin-bottom: 15px;
+/* Conteneur image — cadre fixe */
+.service-card .img-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e8ecf2;
+    flex-shrink: 0;
+}
+
+.service-card .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover .img-wrap img {
+    transform: scale(1.06);
+}
+
+/* Zone texte */
+.card-body {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.card-body h3 {
+    font-size: 20px;
+    font-weight: 600;
     color: var(--primary);
+    margin: 0;
+}
+
+.card-body p {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ===============================
+   ICÔNE SERVICE (image + icône)
+================================ */
+.service-icon-wrap {
+    width: 46px;
+    height: 46px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+}
+
+.service-icon-wrap i {
+    font-size: 18px;
+    color: var(--primary);
+}
+
+/* Icône seule (cartes sans image) */
+.service-icon {
+    font-size: 36px;
+    color: var(--accent);
+    margin-bottom: 15px;
+    display: block;
 }
 
 /* ===============================
@@ -463,10 +503,8 @@ img  { max-width: 100%; display: block; }
 
     .hero-content h2 { font-size: 32px; }
 
-    /* Hamburger */
     .hamburger { display: flex; }
 
-    /* Menu mobile */
     .menu {
         display: none;
         flex-direction: column;
@@ -488,7 +526,6 @@ img  { max-width: 100%; display: block; }
         padding: 0 20px;
     }
 
-    /* About */
     .about-container {
         flex-direction: column;
         gap: 30px;
@@ -496,10 +533,27 @@ img  { max-width: 100%; display: block; }
 
     .about-image img { height: auto; }
 
+    .about-image-grid {
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .about-grid-wrap {
+    aspect-ratio: 1 / 1;   /* carré au lieu de rectangle large */
+    max-height: 140px;    /* limite la hauteur */
+}
     .about-home h2 { font-size: 1.8rem; }
     .about-home p  { font-size: 1rem; }
 
-    /* Contact */
     .contact-form      { max-width: 100%; }
     .contact-container { flex-direction: column; }
+
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .about-container {
+    align-items: flex-start;
+    gap: 50px;
+}
 }

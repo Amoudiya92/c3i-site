@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>À propos | Cabinet d’Ingénierie Bâtiment</title>
-    <meta name="description" content="Présentation du cabinet d’ingénierie en bâtiment et génie civil, nos valeurs, notre expertise et notre vision.">
+    <title>À propos | Cabinet d'Ingénierie Bâtiment</title>
+    <meta name="description" content="Présentation du cabinet d'ingénierie en bâtiment et génie civil, nos valeurs, notre expertise et notre vision.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Google Font -->
@@ -18,18 +18,14 @@
 <header class="header">
     <div class="container">
         <div class="logo-container">
-            <img src="image/c3i1.png"  width="70" class="logo"
-            />
+            <img src="image/c3i1.png" class="logo" alt="logo">
         </div>
-
         <nav class="nav">
-            <button class="hamburger"  id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false">
+            <button class="hamburger" id="mobile-menu" aria-label="Ouvrir le menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            
-
             <ul class="menu">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="about.html" class="active">À propos</a></li>
@@ -50,26 +46,44 @@
     </div>
 </section>
 
-<!-- ===== About Content ===== -->
-<section class="about-home">
-    <div class="container">
-        <div class="about-text">
-            <h2>Notre Cabinet</h2>
-            <p>
-                Fondé par des ingénieurs passionnés du bâtiment et du génie civil,
-                notre cabinet accompagne les particuliers, entreprises et institutions
-                dans la réalisation de projets de construction durables et conformes
-                aux normes en vigueur.
-            </p>
 
-            <p>
-                Grâce à une solide expérience terrain et une maîtrise des outils
-                modernes d’ingénierie, nous apportons des solutions fiables,
-                économiques et adaptées à chaque projet.
-            </p>
+    <section class="about-home">
+        <div class="container about-container">
+
+            <!-- Texte à GAUCHE -->
+            <div class="about-text">
+                <h2>Notre Cabinet</h2>
+                <p>
+                    Fondé par des ingénieurs passionnés du bâtiment et du génie civil,
+                    notre cabinet accompagne les particuliers, entreprises et institutions
+                    dans la réalisation de projets de construction durables et conformes
+                    aux normes en vigueur.
+                </p>
+                <p>
+                    Grâce à une solide expérience terrain et une maîtrise des outils
+                    modernes d'ingénierie, nous apportons des solutions fiables,
+                    économiques et adaptées à chaque projet.
+                </p>
+                <p>
+                    De la conception à la livraison, nous nous engageons à accompagner
+                    chaque client avec rigueur, transparence et professionnalisme.
+                </p>
+                <a href="contact.html" class="btn" style="margin-top: 10px;">Nous contacter</a>
+            </div>
+            <!-- Image à DROITE -->
+            <div class="about-image">
+                <img src="image/about/project1.png" alt="Présentation du cabinet">
+                <img src="image/image33.jpeg" alt="Présentation du cabinet">
+                <img src="image/image31.jpeg" alt="Présentation du cabinet">
+                <img src="image/image40.jpeg" alt="Présentation du cabinet">
+            </div>
+
         </div>
-    </div>
-</section>
+    </section>
+
+
+
+
 
 <!-- ===== Values ===== -->
 <section class="services-home">
@@ -78,35 +92,31 @@
 
         <div class="services-grid">
             <div class="service-card">
-                <h3>Professionnalisme</h3>
-                <p>
-                    Un engagement total pour garantir la qualité, la sécurité
-                    et la conformité de chaque ouvrage.
-                </p>
+                <div class="card-body">
+                    <h3>Professionnalisme</h3>
+                    <p>Un engagement total pour garantir la qualité, la sécurité et la conformité de chaque ouvrage.</p>
+                </div>
             </div>
 
             <div class="service-card">
-                <h3>Rigueur technique</h3>
-                <p>
-                    Des études précises et des calculs fiables respectant
-                    les normes nationales et internationales.
-                </p>
+                <div class="card-body">
+                    <h3>Rigueur technique</h3>
+                    <p>Des études précises et des calculs fiables respectant les normes nationales et internationales.</p>
+                </div>
             </div>
 
             <div class="service-card">
-                <h3>Transparence</h3>
-                <p>
-                    Une communication claire avec nos clients à chaque
-                    étape du projet.
-                </p>
+                <div class="card-body">
+                    <h3>Transparence</h3>
+                    <p>Une communication claire avec nos clients à chaque étape du projet.</p>
+                </div>
             </div>
 
             <div class="service-card">
-                <h3>Innovation</h3>
-                <p>
-                    Utilisation d’outils modernes et de solutions durables
-                    pour optimiser les performances des ouvrages.
-                </p>
+                <div class="card-body">
+                    <h3>Innovation</h3>
+                    <p>Utilisation d'outils modernes et de solutions durables pour optimiser les performances des ouvrages.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -117,7 +127,7 @@
     <div class="container stats-grid">
         <div class="stat">
             <h3>10+</h3>
-            <p>Années d’expérience</p>
+            <p>Années d'expérience</p>
         </div>
         <div class="stat">
             <h3>150+</h3>
@@ -134,7 +144,7 @@
 <footer class="footer">
     <div class="container footer-grid">
         <div>
-            <h3>Cabinet d’Ingénierie</h3>
+            <h3>Cabinet d'Ingénierie</h3>
             <p>Ingénierie du bâtiment et génie civil.</p>
         </div>
 
@@ -153,14 +163,15 @@
             <h3>Contact</h3>
             <p>Email : courrierc3i@gmail.com</p>
             <p>Lieu : Toglekope, Lomé</p>
-            <p>Téléphone :+228 99577979/90141434</p>
+            <p>Téléphone : +228 99577979 / 90141434</p>
         </div>
     </div>
 
     <div class="footer-bottom">
-        <p>© 2025 - Cabinet d’Ingénierie Bâtiment. Tous droits réservés.</p>
+        <p>© 2025 - Cabinet d'Ingénierie Bâtiment. Tous droits réservés.</p>
     </div>
 </footer>
+
 <script src="js/script.js" defer></script>
 
 </body>

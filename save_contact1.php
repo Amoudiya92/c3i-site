@@ -8,25 +8,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $message = htmlspecialchars($_POST['message']);
     $date_complete = date('d-m-Y H:i:s');
 
-    // Configuration du chemin absolu vers votre dossier
+    // Configuration des chemins
     $base_path = "/home/solkobou-amdy/C3iSarl";
     $nom_du_jour = date("Y-m-d");
     $chemin_complet = $base_path . "/archives/" . $nom_du_jour;
 
-    // 1. Création du dossier du jour s'il n'existe pas
+    // 1. Création du dossier si inexistant
     if (!is_dir($chemin_complet)) {
         mkdir($chemin_complet, 0777, true);
     }
 
-    // 2. Préparation du nom de fichier (Format texte .txt ou .doc pour LibreWriter)
-    // Nous utilisons l'heure pour éviter que deux messages le même jour s'écrasent
-    $nom_fichier = "contact_" . date("H-i-s") . "_" . $nom . ".txt";
-    $chemin_final = $chemin_complet . "/" . $nom_fichier;
+    // 2. Préparation du nom de fichier (on utilise .doc pour une ouverture propre dans LibreWriter)
+    $nom_fichier_propre = "contact_" . date("H-i-s") . "_" . $nom . ".doc";
+    $chemin_fichier_final = $chemin_complet . "/" . $nom_fichier_propre;
 
-    // 3. Construction du contenu du document
-    $contenu = "====================================\n";
-    $contenu .= "RÉCEPTION MESSAGE - C3I Sarl\n";
-    $contenu .= "====================================\n";
+    // 3. Construction du contenu
+    $contenu = "RÉCEPTION NOUVEAU MESSAGE - C3I Sarl\n";
+    $contenu .= "------------------------------------\n";
     $contenu .= "Date    : $date_complete\n";
     $contenu .= "Nom     : $nom\n";
     $contenu .= "Prénom  : $prenom\n";
@@ -34,16 +32,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $contenu .= "Sujet   : $sujet\n";
     $contenu .= "------------------------------------\n";
     $contenu .= "MESSAGE :\n$message\n";
-    $contenu .= "====================================\n";
 
-    // 4. Enregistrement direct dans le dossier C3iSarl
-    if (file_put_contents($chemin_final, $contenu)) {
-        echo "<h3>Succès !</h3>";
-        echo "Le message de $prenom $nom a été enregistré avec succès.<br>";
-        echo "Emplacement : <strong>$chemin_final</strong>";
-    } else {
-        echo "<h3>Erreur</h3>";
-        echo "Impossible d'écrire dans le dossier. Vérifiez les permissions de <strong>$base_path</strong>.";
-    }
+    // 4. Enregistrement physique sur le serveur
+    file_put_contents($chemin_fichier_final, $contenu);
+
+    // 5. Envoi du fichier au navigateur pour téléchargement (si vous le souhaitez toujours)
+    // Note : On ne peut pas faire d' "echo" de texte AVANT les headers.
+    header('Content-Type: application/msword'); 
+    header('Content-Disposition: attachment; filename="' . $nom_fichier_propre . '"');
+    header('Content-Length: ' . strlen($contenu));
+    
+    echo $contenu;
+    exit;
 }
 ?>
